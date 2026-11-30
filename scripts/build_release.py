@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -47,7 +48,11 @@ SHA256 = {
 
 
 def download(url, destination, referer):
-    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": referer})
+    headers = {"User-Agent": "Mozilla/5.0", "Referer": referer}
+    if destination.name == "investigation.mp3":
+        # The official media endpoint serves this file to audio range requests.
+        headers["Range"] = "bytes=0-"
+    request = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=90) as response:
             with destination.open("wb") as output:
