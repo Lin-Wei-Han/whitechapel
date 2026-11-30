@@ -24,10 +24,14 @@ ITCH_PAGE = (
     "3-free-victorian-mystery-music-tracks-gothic-detective-sampler-royalty-free"
 )
 DIRECT_TRACKS = {
-    "lobby.mp3": "https://bgm.kurashi-dougu-memo.com/_emdash/api/media/file/01M7JASWXT9YTHXXQ6M3C77F6Z.mp3",
+    "lobby.mp3": (
+        "https://bgm.kurashi-dougu-memo.com/_emdash/api/media/file/01M7JASWXT9YTHXXQ6M3C77F6Z.mp3",
+        "https://bgm.kurashi-dougu-memo.com/en/tracks/kiri-no-london-no-tokeidai",
+    ),
     "investigation.mp3": (
         "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/01/"
-        "sb_intervention_nomelody.mp3"
+        "sb_intervention_nomelody.mp3",
+        "https://www.scottbuckley.com.au/library/intervention/",
     ),
 }
 LOOP_TRACKS = {
@@ -42,11 +46,14 @@ SHA256 = {
 }
 
 
-def download(url, destination):
+def download(url, destination, referer):
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": referer})
     try:
-        with urllib.request.urlopen(url, timeout=90) as response:
+        with urllib.request.urlopen(request, timeout=90) as response:
             with destination.open("wb") as output:
                 shutil.copyfileobj(response, output)
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(f"下載 {destination.name} 失敗（HTTP {error.code}）") from None
     except OSError as error:
         # The archive download URL is signed. Keep it out of build logs.
         raise RuntimeError(f"下載 {destination.name} 失敗（{type(error).__name__}）") from None
@@ -72,7 +79,7 @@ def download_loops(directory):
     with browser.open(request, timeout=30) as response:
         archive_url = json.load(response)["url"]
     archive_path = directory / "AssetSmithy.zip"
-    download(archive_url, archive_path)
+    download(archive_url, archive_path, ITCH_PAGE)
     with zipfile.ZipFile(archive_path) as archive:
         for filename, member in LOOP_TRACKS.items():
             (directory / filename).write_bytes(archive.read(member))
@@ -81,12 +88,18 @@ def download_loops(directory):
 def download_tracks(directory):
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         downloads = [
-            pool.submit(download, url, directory / filename)
-            for filename, url in DIRECT_TRACKS.items()
+            pool.submit(download, url, directory / filename, referer)
+            for filename, (url, referer) in DIRECT_TRACKS.items()
         ]
         downloads.append(pool.submit(download_loops, directory))
+        failures = []
         for result in downloads:
-            result.result()
+            try:
+                result.result()
+            except (OSError, ValueError, RuntimeError, zipfile.BadZipFile) as error:
+                failures.append(str(error))
+        if failures:
+            raise RuntimeError("\n".join(failures))
 
 
 def encode_audio(contents, media_type):
