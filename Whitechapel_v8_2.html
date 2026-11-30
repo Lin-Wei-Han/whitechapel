@@ -987,7 +987,7 @@ class BGMManager{
  persist(){try{localStorage.setItem('whitechapel-bgm-settings-v1',JSON.stringify({volume:this.volume,muted:this.muted}))}catch(e){}}
  setVolume(v){this.volume=Math.max(0,Math.min(1,Number(v)||0));this.persist();this.apply();this.ui()}
  setMuted(v){this.muted=!!v;if(this.muted){for(let d of [...this.decks.values()])if(d.pending)this.remove(d)}this.persist();this.apply();this.ui();if(!this.muted)this.gesture()}
- ui(){const silent=this.muted||this.volume===0, waiting=!silent&&this.status==='等待互動';for(let el of document.querySelectorAll('[data-bgm-toggle]')){if(el.hasAttribute('data-bgm-compact'))el.setAttribute('data-silenced',String(silent));else el.textContent=silent?'🔇 音樂':'🔊 音樂';el.setAttribute('aria-pressed',String(!this.muted));el.title=waiting?'播放背景音樂':(this.muted?'解除背景音樂靜音':'關閉背景音樂')}for(let el of document.querySelectorAll('[data-bgm-volume]')){el.value=Math.round(this.volume*100);el.setAttribute('aria-valuetext',Math.round(this.volume*100)+'%')}for(let el of document.querySelectorAll('[data-bgm-value]'))el.textContent=Math.round(this.volume*100)+'%';for(let el of document.querySelectorAll('[data-bgm-status]')){el.textContent=this.muted?'已靜音':waiting?'點一下播放音樂':this.status;el.toggleAttribute('data-visible',waiting);el.title=(this.state?this.tracks[this.state]?.title+' · ':'')+this.status}}
+ ui(){const silent=this.muted||this.volume===0, waiting=!silent&&this.status==='等待互動', loading=!silent&&this.status==='載入中';for(let el of document.querySelectorAll('[data-bgm-toggle]')){if(el.hasAttribute('data-bgm-compact'))el.setAttribute('data-silenced',String(silent));else el.textContent=silent?'🔇 音樂':'🔊 音樂';el.setAttribute('aria-pressed',String(!this.muted));el.title=waiting?'播放背景音樂':(this.muted?'解除背景音樂靜音':'關閉背景音樂')}for(let el of document.querySelectorAll('[data-bgm-volume]')){el.value=Math.round(this.volume*100);el.setAttribute('aria-valuetext',Math.round(this.volume*100)+'%')}for(let el of document.querySelectorAll('[data-bgm-value]'))el.textContent=Math.round(this.volume*100)+'%';for(let el of document.querySelectorAll('[data-bgm-status]')){el.textContent=this.muted?'已靜音':waiting?'點一下播放音樂':loading?'音樂載入中':this.status;el.toggleAttribute('data-visible',waiting||loading);el.title=(this.state?this.tracks[this.state]?.title+' · ':'')+this.status}}
  setStatus(s){this.status=s;this.ui()}
  // Use Web Audio gain on served same-origin pages (including iOS). Local file
  // URLs use native media volume to avoid file-origin MediaElementSource silence.
@@ -1036,7 +1036,7 @@ class BGMManager{
    this.remove(d);
    if(!this.ended&&!this.muted&&this.state===d.state)this.tryFile(this.setupDeck(d.state),index+1,this.epoch);
   };
-  d.a.src=new URL('audio/bgm/'+file,document.baseURI).href;this.setStatus('載入中');d.timeout=setTimeout(()=>failed(new Error('load timeout')),12000);
+  d.a.src=new URL('audio/bgm/'+file,document.baseURI).href;this.setStatus('載入中');d.timeout=setTimeout(()=>failed(new Error('load timeout')),30000);
   try{let p=d.a.play();Promise.resolve(p).then(()=>{if(!active()){if(this.decks.get(d.state)!==d)try{d.a.pause()}catch(e){}return}clearTimeout(d.timeout);d.pending=false;d.playing=true;this.crossfade(d);this.setStatus('播放中')},failed)}catch(e){failed(e)}
  }
  dispose(){this.disposed=true;this.epoch++;clearInterval(this.interval);this.interval=null;this.fade=null;for(let d of [...this.decks.values()])this.remove(d)}
