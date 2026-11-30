@@ -23,7 +23,7 @@
 
 使用 Python 3 與 FFmpeg。執行 `python scripts/build_release.py --bgm-dir audio/bgm`，或以 `--download` 取代 `--bgm-dir audio/bgm` 從作者站取得音檔。建置會比對四首來源的 SHA-256、產生兩個 MP3 相容版本，並把音樂整合進 `release/index.html`。保留同層的 `assets/` 即可執行。
 
-GitHub Pages 在發佈 Release 時，核對該版 `release.sha256` 並部署建置完成的 `whitechapel-pages.zip`。遊戲 ZIP 內有 `index.html` 和 `assets/`，解壓縮後可離線開啟。玩家與觀戰存檔各自保存在目前瀏覽器與網站網址下。素材署名見 [AUDIO_CREDITS.md](AUDIO_CREDITS.md) 或遊戲內的音樂資訊。
+GitHub Pages 核對 `pages.sha256` 並部署 `pages/index.html` 和兩張封面素材。發佈新版時，以已驗證的 `release/index.html` 更新 `pages/index.html`，再依 `pages.sha256` 的路徑重算校驗值。玩家與觀戰存檔各自保存在目前瀏覽器與網站網址下。素材署名見 [AUDIO_CREDITS.md](AUDIO_CREDITS.md) 或遊戲內的音樂資訊。
 
 ## 上帝視角觀戰
 
