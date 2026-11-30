@@ -1,0 +1,14 @@
+# Do not commit restricted audio resources to a public repository.
+/audio/bgm/*.mp3
+/audio/bgm/*.ogg
+/audio/bgm/*.wav
+/audio/bgm/*.m4a
+/audio/bgm/*.flac
+/audio/bgm/*.zip
+
+# Local-only reference and rollback assets; rights not fully cleared.
+/reference/
+/baseline/
+
+# Generated playable release
+/release/
