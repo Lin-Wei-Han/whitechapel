@@ -1,4 +1,4 @@
-# 白教堂血案 · Whitechapel v8.2.1
+# 白教堂血案 · Whitechapel v8.2.2
 
 本版以 Whitechapel v8.1 獨立 HTML 為基礎，提供離線單人傑克、單人警方及上帝視角觀戰。遊戲使用原版地圖、現行 AI、複盤及四段內嵌錄音。
 
@@ -40,6 +40,7 @@ GitHub Actions 直接發佈原遊戲 HTML、`assets/` 與 `pages/audio/` 裡的�
 - INVESTIGATION：追捕與調查；公開移動軌剩餘額度 >3，或無法安全判斷時。
 - PURSUIT：追捕期間 `19 - 公開移動軌索引 <= 3`。使用既有 `remaining()` 相同的公開額度，馬車消耗兩格；不讀取秘密位置。夜間檢視保留本夜追捕階段所對應的音樂。
 - 同一狀態不重播；新曲載入成功才開始 3 秒交叉淡入淡出。快速切換時取消失效的載入任務；缺檔安全淡出至靜音。
+- 封面優先載入，窄螢幕使用較小的 WebP。HTTP(S) 播放時，當前曲目有足夠緩衝才提前準備一首後續曲目。
 - 四首單曲循環。犯罪現場、馬車、小巷的錄音與背景音量皆漸變，部署、普通移動、線索及逮捕提示也會短暫降低 BGM。音量／靜音與事件音效開關分離。
 - 控制項位於主選單及局內頂部，預設開啟、25%，localStorage 鍵 `whitechapel-bgm-settings-v1`，不改既有存檔鍵。
 - 支援 Web Audio 的同源 HTTP(S) 頁面使用 Web Audio gain。直接開啟本機 HTML 使用原生音量。iOS 的音量、首次互動與錄音仍待實機驗證。
@@ -49,7 +50,7 @@ GitHub Actions 直接發佈原遊戲 HTML、`assets/` 與 `pages/audio/` 裡的�
 
 ## 測試
 
-- `node tests/test_bgm.cjs` 共 10 組通過，HTML 內的 JavaScript 語法檢查通過。涵蓋結案接曲、背景音量漸變及快速切回後的媒體錯誤。
+- `node tests/test_bgm.cjs` 共 12 組通過，HTML 內的 JavaScript 語法檢查通過。涵蓋預載重用、取消、結案接曲、背景音量漸變及快速切回後的媒體錯誤。
 - 本次以 Chrome、Edge 和 Chrome 直接開啟 HTML 驗證提示音、錄音淡入淡出及結案配樂。另重跑三種遊戲模式至合法結案。量測結果、前次 Windows Playwright WebKit 的 MP3 降級結果及待辦見 `HANDOFF.md`。
 - 本專案無 npm 建置流程；直接使用 HTML。
 

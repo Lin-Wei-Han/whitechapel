@@ -1,4 +1,7 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>白教堂血案 · Whitechapel</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="assets/whitechapel-cover.webp" media="(min-width:841px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/whitechapel-cover-mobile.webp" media="(max-width:840px)" fetchpriority="high">
+<title>白教堂血案 · Whitechapel</title><style>
 *{box-sizing:border-box} :root{--gold:#d7b77e;--muted:#9c9587;--bg:#101311;--panel:#1c211e;--red:#b64c42}body{margin:0;background:radial-gradient(ellipse at 30% 0,#34362d,#101311 65%);color:#e9dfca;font:14px/1.5 system-ui,"Microsoft JhengHei",sans-serif}button,select{font:inherit;color:inherit;background:#292e29;border:1px solid #655b46;border-radius:6px;padding:8px 12px;cursor:pointer}button:hover:not(:disabled){background:#494234;border-color:var(--gold);box-shadow:0 0 13px #d7b77e30}button:disabled{opacity:.35;cursor:default}button.primary{background:#a7854d;color:#121410;font-weight:800;border-color:#e2c28b}button.active{background:#655234;border-color:#e0c48e;color:#fff}button.danger{border-color:#a9504a;color:#ffb5a9}header{height:76px;display:flex;align-items:center;gap:18px;padding:12px 24px;border-bottom:1px solid #635137;background:#111613eb}header h1{font:600 25px/1.1 Georgia,serif;letter-spacing:3px;color:var(--gold);margin:0}header small{letter-spacing:4px;color:var(--muted)}.spacer{flex:1}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;padding:12px;min-height:calc(100vh - 76px)}.boardpanel{min-width:0;display:flex;flex-direction:column;border:1px solid #66583f;border-radius:10px;overflow:hidden;background:#151916;box-shadow:0 14px 50px #0008}.toolbar{padding:9px 12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.boardview{position:relative;overflow:auto;flex:1;min-height:360px;background:#25231d;display:flex;align-items:flex-start;justify-content:flex-start;touch-action:pan-x pan-y}#map{display:block;width:100%;height:auto;flex:none;user-select:none;background:#a78b65}#map .hit{fill:transparent;cursor:default;stroke:transparent}#map .legal{cursor:pointer;fill:#66e2bd40;stroke:#b3ffe0;stroke-width:2;filter:drop-shadow(0 0 3px #6bffc8);animation:pulse 2s infinite}#map .legal:hover{fill:#fff1a2;stroke:white}#map .token{pointer-events:none;filter:drop-shadow(0 2px 3px #000b)}#map .selected{stroke:#fff7b2;stroke-width:4;fill:none;pointer-events:none}#map .route{fill:none;stroke:#372435;stroke-width:3;stroke-dasharray:5 4;pointer-events:none;opacity:.8}#map .track{pointer-events:none}@keyframes pulse{50%{stroke-opacity:.5;fill-opacity:.35}}@keyframes appear{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}.side{display:flex;flex-direction:column;gap:10px;min-width:0}.panel{padding:15px;border:1px solid #4c493b;border-radius:9px;background:linear-gradient(145deg,#242924,#171c19);box-shadow:0 8px 22px #0003}.eyebrow{font:11px Georgia,serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase}.panel h2{margin:4px 0 6px;font-size:21px}#controls{display:flex;flex-wrap:wrap;gap:6px}#controls .big{width:100%}.hint{color:#c0b8a7;font-size:13px;margin:6px 0 12px}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.chips{display:flex;gap:5px;margin:8px 0}.chip{padding:5px 9px;border-radius:5px;background:#121713;border:1px solid #4b4b3d;color:#bdb5a3}.chip.current{background:#685538;color:#fff1d5;border-color:#c9ab72}.stat{display:flex;align-items:center;gap:8px;padding:6px 0}.stat img{width:32px;height:32px}.muted{color:var(--muted);font-size:12px}.log{max-height:180px;overflow:auto;font-size:12px;color:#bfb6a3}.log div{padding:5px 0;border-bottom:1px solid #3a3d32}.log div:first-child{color:#f1d8a3}.progress{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;margin:10px 0}.tick{height:19px;display:grid;place-items:center;background:#0e1310;border:1px solid #3e4135;font-size:9px;color:#888}.tick.on{background:#a7854d;color:#151a13;font-weight:bold}.legend{padding:9px 12px;border-top:1px solid #514934;color:#9f998c;display:flex;gap:14px;flex-wrap:wrap;font-size:12px}.legend b{color:#e9d9bb}.overlay{position:fixed;inset:0;z-index:20;background:#0b100deb;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}.modal{max-width:620px;width:100%;max-height:95vh;overflow:auto;border:1px solid #93784d;border-radius:16px;background:radial-gradient(ellipse at top,#34382c,#171d18);padding:30px;box-shadow:0 25px 100px #000b}.modal h1{font:34px Georgia,serif;color:var(--gold);margin:4px 0}.modal h2{color:#efdfbd}.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.modes button{text-align:left;padding:16px;min-height:90px}.modes strong{display:block;color:var(--gold);font-size:16px}.modes small{color:#bbb}.options{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:13px}.options label{padding:6px;background:#10171066;border-radius:5px}.options input{accent-color:#b99c65}.footer{font-size:11px;color:#a39a89;margin-top:14px}.off{display:none!important}#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:30;border:1px solid #b69a64;background:#171e17f5;color:#f3dbaa;padding:12px 22px;border-radius:8px;box-shadow:0 6px 30px #0008;pointer-events:none;opacity:0;transition:opacity .2s}#toast.show{opacity:1}.flash{animation:flash .7s}@keyframes flash{0%{box-shadow:inset 0 0 120px #ae5d2a}100%{box-shadow:none}}.big{font:28px Georgia,serif;color:var(--gold)}@media(max-width:900px){.layout{grid-template-columns:1fr;padding:6px}.side{display:grid;grid-template-columns:1fr 1fr}.boardview{min-height:0;max-height:68vh}header{padding:10px;height:62px}header h1{font-size:19px}header small{font-size:9px}.panel{padding:10px}}@media(max-width:550px){.side{grid-template-columns:1fr}.modes,.options{grid-template-columns:1fr}.modal{padding:20px}header h1{letter-spacing:1px}.toolbar button{padding:5px 8px}.boardview{max-height:54vh}}
 
 /* v2: public, location-anchored visual feedback */
@@ -218,6 +221,7 @@ dialog#bgmCredits[open]{opacity:1;transform:none}
  .lobby-envelope{opacity:.5}
 }
 @media(max-width:840px){
+ #overlay.lobby-open::before{background-image:url('assets/whitechapel-cover-mobile.webp')}
  .lobby-intro{grid-template-columns:1fr;align-content:center;gap:28px;max-width:610px;padding:36px 27px 88px}
  .lobby-wordmark{margin:0}
  #overlay .lobby-wordmark h1{font-size:clamp(48px,10vw,78px)}
@@ -974,6 +978,12 @@ const BGM_TRACKS=Object.freeze({
  INVESTIGATION:{title:'Intervention (No Piano Melody)',files:streamBGM?['investigation.m4a','investigation.mp3']:['investigation.mp3']},
  PURSUIT:{title:'The Ticking Mystery',files:streamBGM?['pursuit.mp3','pursuit.ogg']:['pursuit.ogg','pursuit.mp3']}
 });
+const BGM_NEXT=Object.freeze({LOBBY:'NIGHT',NIGHT:'INVESTIGATION',INVESTIGATION:'PURSUIT'});
+function bgmCanPlayFile(audio,file){
+ if(file.endsWith('.ogg'))return audio.canPlayType('audio/ogg; codecs="vorbis"');
+ if(file.endsWith('.m4a'))return audio.canPlayType('audio/mp4; codecs="mp4a.40.2"');
+ return true;
+}
 function bgmPublicState(lobby,phase,publicStep){
  if(lobby||!phase||phase==='end')return 'LOBBY';
  if(['hide','women','patrol','letter','letterPolice','decision','womenmove','reveal'].includes(phase))return 'NIGHT';
@@ -982,23 +992,67 @@ function bgmPublicState(lobby,phase,publicStep){
 }
 class BGMManager{
  constructor({context=null,tracks=BGM_TRACKS,clock=()=>performance.now(),fadeMs=3000}={}){
-  this.tracks=tracks;this.context=context;this.clock=clock;this.fadeMs=fadeMs;this.state='LOBBY';this.ended=false;this.decks=new Map();this.epoch=0;this.fade=null;this.interval=null;this.retryAfter=0;this.status='等待播放';this.duck=1;this.duckEnvelope=null;this.disposed=false;this.volume=.25;this.muted=false;
+  this.tracks=tracks;this.context=context;this.clock=clock;this.fadeMs=fadeMs;this.state='LOBBY';this.ended=false;this.decks=new Map();this.preloaded=null;this.epoch=0;this.fade=null;this.interval=null;this.retryAfter=0;this.status='等待播放';this.duck=1;this.duckEnvelope=null;this.disposed=false;this.volume=.25;this.muted=false;
   try{let p=JSON.parse(localStorage.getItem('whitechapel-bgm-settings-v1')||'null');if(p){if(Number.isFinite(p.volume))this.volume=Math.max(0,Math.min(1,p.volume));if(typeof p.muted==='boolean')this.muted=p.muted}}catch(e){}
  }
  persist(){try{localStorage.setItem('whitechapel-bgm-settings-v1',JSON.stringify({volume:this.volume,muted:this.muted}))}catch(e){}}
- setVolume(v){this.volume=Math.max(0,Math.min(1,Number(v)||0));this.persist();this.apply();this.ui()}
- setMuted(v){this.muted=!!v;if(this.muted){for(let d of [...this.decks.values()])if(d.pending)this.remove(d)}this.persist();this.apply();this.ui();if(!this.muted)this.gesture()}
+ setVolume(v){this.volume=Math.max(0,Math.min(1,Number(v)||0));if(!this.volume)this.discardPreload();this.persist();this.apply();this.ui()}
+ setMuted(v){this.muted=!!v;if(this.muted){this.discardPreload();for(let d of [...this.decks.values()])if(d.pending)this.remove(d)}this.persist();this.apply();this.ui();if(!this.muted)this.gesture()}
  ui(){const silent=this.muted||this.volume===0, waiting=!silent&&this.status==='等待互動', loading=!silent&&this.status==='載入中';for(let el of document.querySelectorAll('[data-bgm-toggle]')){if(el.hasAttribute('data-bgm-compact'))el.setAttribute('data-silenced',String(silent));else el.textContent=silent?'🔇 音樂':'🔊 音樂';el.setAttribute('aria-pressed',String(!this.muted));el.title=waiting?'播放背景音樂':(this.muted?'解除背景音樂靜音':'關閉背景音樂')}for(let el of document.querySelectorAll('[data-bgm-volume]')){el.value=Math.round(this.volume*100);el.setAttribute('aria-valuetext',Math.round(this.volume*100)+'%')}for(let el of document.querySelectorAll('[data-bgm-value]'))el.textContent=Math.round(this.volume*100)+'%';for(let el of document.querySelectorAll('[data-bgm-status]')){el.textContent=this.muted?'已靜音':waiting?'點一下播放音樂':loading?'音樂載入中':this.status;el.toggleAttribute('data-visible',waiting||loading);el.title=(this.state?this.tracks[this.state]?.title+' · ':'')+this.status}}
  setStatus(s){this.status=s;this.ui()}
+ prepareNext(d){
+  if(location.protocol==='file:'||globalThis.navigator?.connection?.saveData||
+     this.disposed||this.ended||this.muted||!this.volume||this.fade||this.preloaded||
+     !d?.playing||d.preloadAttempted||d!==this.decks.get(this.state))return;
+  const next=BGM_NEXT[this.state];
+  if(!next||!this.tracks[next]||this.decks.has(next))return;
+  const {buffered,currentTime,duration}=d.a;
+  // Let the audible track build a buffer before sharing the connection.
+  // Near the loop boundary, buffering the tail alone would hide a slow connection.
+  let bufferedAhead=false;
+  for(let i=0;i<buffered.length;i++){
+   const start=buffered.start(i),end=buffered.end(i);
+   const fullyBuffered=start<.1&&Number.isFinite(duration)&&end>=duration-.1;
+   if(start<=currentTime&&(end-currentTime>=8||fullyBuffered)){bufferedAhead=true;break}
+  }
+  if(!bufferedAhead)return;
+  const a=new Audio();
+  const file=this.tracks[next].files.find(file=>bgmCanPlayFile(a,file));
+  if(!file)return;
+  d.preloadAttempted=true;
+  this.preloaded={state:next,a};
+  a.preload='auto';
+  a.onerror=()=>{if(this.preloaded?.a===a)this.discardPreload()};
+  a.src=new URL('audio/bgm/'+file,document.baseURI).href;
+ }
+ discardPreload(){
+  if(!this.preloaded)return;
+  const {a}=this.preloaded;
+  this.preloaded=null;
+  a.onerror=null;
+  a.removeAttribute('src');
+  a.load();
+ }
  // Use Web Audio gain on served same-origin pages (including iOS). Local file
  // URLs use native media volume to avoid file-origin MediaElementSource silence.
- setupDeck(state){let a=new Audio();a.loop=true;a.preload='auto';a.volume=0;a.muted=this.muted;let d={state,a,mix:0,gain:null,source:null,playing:false,pending:false,index:0,attempt:0,timeout:null};
+ setupDeck(state){
+  let a;
+  if(this.preloaded?.state===state){
+   a=this.preloaded.a;
+   if(a.error){this.discardPreload();a=null}
+   else this.preloaded=null;
+   if(a)a.onerror=null;
+  }
+  a=a||new Audio();a.loop=true;a.preload='auto';a.volume=0;a.muted=this.muted;
+  let d={state,a,mix:0,gain:null,source:null,playing:false,pending:false,index:0,attempt:0,timeout:null,preloadAttempted:false};
+  a.onprogress=()=>this.prepareNext(d);
+  a.onwaiting=()=>{if(d.playing&&d===this.decks.get(this.state))this.discardPreload()};
   if(this.context&&location.protocol!=='file:'){try{d.gain=this.context.createGain();d.gain.gain.value=0;d.source=this.context.createMediaElementSource(a);d.source.connect(d.gain);d.gain.connect(this.context.destination);a.volume=1;a.muted=false}catch(e){try{d.source?.disconnect();d.gain?.disconnect()}catch(_){}d.source=null;d.gain=null}}
   this.decks.set(state,d);return d;
  }
- remove(d){if(!d)return;d.attempt++;clearTimeout(d.timeout);d.a.onerror=null;try{d.a.pause();d.a.removeAttribute('src');d.a.load();d.source?.disconnect();d.gain?.disconnect()}catch(e){}if(this.decks.get(d.state)===d)this.decks.delete(d.state)}
+ remove(d){if(!d)return;d.attempt++;clearTimeout(d.timeout);d.a.onerror=d.a.onprogress=d.a.onwaiting=null;try{d.a.pause();d.a.removeAttribute('src');d.a.load();d.source?.disconnect();d.gain?.disconnect()}catch(e){}if(this.decks.get(d.state)===d)this.decks.delete(d.state)}
  apply(){let master=this.muted?0:this.volume*this.duck;for(let d of this.decks.values()){let v=Math.max(0,Math.min(1,master*d.mix));try{if(d.gain){d.gain.gain.value=v}else{d.a.muted=this.muted||v===0;d.a.volume=v}}catch(e){}}}
- tick(){let now=this.clock();if(this.fade){let f=this.fade,t=Math.max(0,Math.min(1,(now-f.start)/this.fadeMs));for(let d of this.decks.values()){let from=f.from.get(d)||0,to=d===f.target?1:0;d.mix=from+(to-from)*t}if(t>=1){this.fade=null;for(let d of [...this.decks.values()])if(d!==f.target&&!d.pending)this.remove(d)}}this.tickDuck(now);this.apply();if(!this.fade&&!this.duckEnvelope){clearInterval(this.interval);this.interval=null}}
+ tick(){let now=this.clock();if(this.fade){let f=this.fade,t=Math.max(0,Math.min(1,(now-f.start)/this.fadeMs));for(let d of this.decks.values()){let from=f.from.get(d)||0,to=d===f.target?1:0;d.mix=from+(to-from)*t}if(t>=1){this.fade=null;for(let d of [...this.decks.values()])if(d!==f.target&&!d.pending)this.remove(d);this.prepareNext(f.target)}}this.tickDuck(now);this.apply();if(!this.fade&&!this.duckEnvelope){clearInterval(this.interval);this.interval=null}}
  wake(){if(this.interval===null)this.interval=setInterval(()=>this.tick(),30)}
  crossfade(target){this.fade={start:this.clock(),from:new Map([...this.decks.values()].map(d=>[d,d.mix])),target};this.wake();this.apply()}
  tickDuck(now){
@@ -1019,14 +1073,14 @@ class BGMManager{
   if(now>=e.start+e.hold)return;
   this.duckEnvelope={start:now,hold:0,level:this.duck,release:e.release};this.wake();
  }
- select(state){if(this.disposed)return;if(state===null){if(this.ended)return;this.ended=true;this.epoch++;for(let d of [...this.decks.values()])if(d.pending)this.remove(d);this.crossfade(null);this.setStatus('結案淡出');return}if(!this.ended&&state===this.state)return;this.ended=false;this.state=state;this.epoch++;this.retryAfter=0;
+ select(state){if(this.disposed)return;if(this.preloaded?.state!==state&&state!==this.state)this.discardPreload();if(state===null){if(this.ended)return;this.ended=true;this.epoch++;for(let d of [...this.decks.values()])if(d.pending)this.remove(d);this.crossfade(null);this.setStatus('結案淡出');return}if(!this.ended&&state===this.state)return;this.ended=false;this.state=state;this.epoch++;this.retryAfter=0;
   // Cancel stale pending media operations. Retain audible decks only while fading.
   for(let d of [...this.decks.values()])if(d.pending||(!d.playing&&d.state!==state))this.remove(d);
   if(this.muted){this.fade=null;for(let d of [...this.decks.values()])this.remove(d);this.setStatus('已靜音');return}let d=this.decks.get(state);if(d?.playing&&!d.a.paused){this.crossfade(d);this.setStatus('播放中');return}this.ensure();
  }
  gesture(){if(this.disposed||this.ended)return;try{if(this.context?.state==='suspended')this.context.resume().catch(()=>{})}catch(e){}if(!this.muted)this.ensure(true)}
  ensure(gesture=false){if(this.disposed||this.ended||this.muted)return;let d=this.decks.get(this.state);if(d?.pending)return;if(d?.playing&&!d.a.paused){if(this.fade?.target!==d&&d.mix<.999)this.crossfade(d);return}if(!gesture&&this.status==='等待互動'&&this.clock()<this.retryAfter)return;if(this.clock()<this.retryAfter)return;if(d)this.remove(d);d=this.setupDeck(this.state);this.tryFile(d,0,this.epoch)}
- tryFile(d,index,epoch){if(this.disposed||this.ended||epoch!==this.epoch||this.decks.get(d.state)!==d)return;let files=this.tracks[d.state].files;if(index>=files.length){this.remove(d);this.retryAfter=this.clock()+5000;this.crossfade(null);this.setStatus('音檔缺失／無法播放');return}let file=files[index];if(file.endsWith('.ogg')&&!d.a.canPlayType('audio/ogg; codecs="vorbis"')){this.tryFile(d,index+1,epoch);return}let attempt=++d.attempt;d.pending=true;d.index=index;d.playing=false;
+ tryFile(d,index,epoch){if(this.disposed||this.ended||epoch!==this.epoch||this.decks.get(d.state)!==d)return;let files=this.tracks[d.state].files;if(index>=files.length){this.remove(d);this.retryAfter=this.clock()+5000;this.crossfade(null);this.setStatus('音檔缺失／無法播放');return}let file=files[index];if(!bgmCanPlayFile(d.a,file)){this.tryFile(d,index+1,epoch);return}let attempt=++d.attempt;d.pending=true;d.index=index;d.playing=false;
   let live=()=>!this.disposed&&d.attempt===attempt&&this.decks.get(d.state)===d;
   let active=()=>live()&&!this.ended&&epoch===this.epoch;
   let failed=(err)=>{if(!active())return;d.attempt++;clearTimeout(d.timeout);d.pending=false;d.playing=false;d.a.onerror=null;try{d.a.pause()}catch(e){}if(err?.name==='NotAllowedError'){this.remove(d);this.crossfade(null);this.retryAfter=0;this.setStatus('等待互動');return}this.tryFile(d,index+1,epoch)};
@@ -1037,10 +1091,12 @@ class BGMManager{
    this.remove(d);
    if(!this.ended&&!this.muted&&this.state===d.state)this.tryFile(this.setupDeck(d.state),index+1,this.epoch);
   };
-  d.a.src=new URL('audio/bgm/'+file,document.baseURI).href;this.setStatus('載入中');d.timeout=setTimeout(()=>failed(new Error('load timeout')),30000);
+   const src=new URL('audio/bgm/'+file,document.baseURI).href;
+   if(d.a.src!==src)d.a.src=src;
+   this.setStatus('載入中');d.timeout=setTimeout(()=>failed(new Error('load timeout')),30000);
   try{let p=d.a.play();Promise.resolve(p).then(()=>{if(!active()){if(this.decks.get(d.state)!==d)try{d.a.pause()}catch(e){}return}clearTimeout(d.timeout);d.pending=false;d.playing=true;this.crossfade(d);this.setStatus('播放中')},failed)}catch(e){failed(e)}
  }
- dispose(){this.disposed=true;this.epoch++;clearInterval(this.interval);this.interval=null;this.fade=null;for(let d of [...this.decks.values()])this.remove(d)}
+ dispose(){this.disposed=true;this.epoch++;clearInterval(this.interval);this.interval=null;this.fade=null;this.discardPreload();for(let d of [...this.decks.values()])this.remove(d)}
 }
 let bgmLobby=true;
 // Existing AudioContext is shared with SFX when served; no change to SFX sources.
