@@ -13,36 +13,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  package:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - name: Run BGM regression tests
-        run: node tests/test_bgm.cjs
-      - name: Verify and stage the game
-        run: |
-          set -euo pipefail
-          sha256sum -c pages.sha256
-          mkdir -p release/assets
-          cp pages/index.html release/index.html
-          cp assets/whitechapel-cover.webp assets/whitechapel-envelope.webp release/assets/
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: release
-
   deploy:
-    needs: package
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run BGM regression tests
+        run: node tests/test_bgm.cjs
+      - name: Copy the game and its assets
+        run: |
+          mkdir -p release
+          cp Whitechapel_v8_2.html release/index.html
+          cp Whitechapel_v8_2.html release/Whitechapel_v8_2.html
+          cp -r assets pages/audio release/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: release
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
         id: deployment

@@ -1,4 +1,4 @@
-# 白教堂血案 · Whitechapel v8.2.0
+# 白教堂血案 · Whitechapel v8.2.1
 
 本版以 Whitechapel v8.1 獨立 HTML 為基礎，提供離線單人傑克、單人警方及上帝視角觀戰。遊戲使用原版地圖、現行 AI、複盤及四段內嵌錄音。
 
@@ -19,11 +19,9 @@
 
 瀏覽器無法播放 OGG 時，會嘗試 `night.mp3`、`pursuit.mp3`。兩檔由各自的官方 OGG 循環版轉成 320 kbps MP3，保留同一曲段。優先使用 OGG，因各瀏覽器對 MP3 循環接點的處理有差異。素材 ZIP 留在專案外，受限制的原音檔留在本機。
 
-## 正式版建置
+## GitHub Pages 發佈
 
-使用 Python 3 與 FFmpeg。執行 `python scripts/build_release.py --bgm-dir audio/bgm`，或以 `--download` 取代 `--bgm-dir audio/bgm` 從作者站取得音檔。建置會比對四首來源的 SHA-256、產生兩個 MP3 相容版本，並把音樂整合進 `release/index.html`。保留同層的 `assets/` 即可執行。
-
-GitHub Pages 核對 `pages.sha256` 並部署 `pages/index.html` 和兩張封面素材。發佈新版時，以已驗證的 `release/index.html` 更新 `pages/index.html`，再依 `pages.sha256` 的路徑重算校驗值。玩家與觀戰存檔各自保存在目前瀏覽器與網站網址下。素材署名見 [AUDIO_CREDITS.md](AUDIO_CREDITS.md) 或遊戲內的音樂資訊。
+GitHub Actions 直接發佈原遊戲 HTML、`assets/` 與 `pages/audio/` 裡的網頁播放檔。首頁也可用 `Whitechapel_v8_2.html` 開啟。背景音樂依階段載入。瀏覽器要求互動時，點右下角的喇叭即可播放。存檔保存在目前瀏覽器。
 
 ## 上帝視角觀戰
 

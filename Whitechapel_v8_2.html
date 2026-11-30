@@ -201,6 +201,7 @@
 .lobby-audio .bgm-control input[type=range]{width:clamp(76px,9vw,132px);min-width:0;accent-color:#e5bd85}
 .lobby-audio .bgm-control [data-bgm-value]{display:none}
 .lobby-audio .bgm-control [data-bgm-status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lobby-audio .bgm-control [data-bgm-status][data-visible]{right:0;bottom:calc(100% + 6px);width:max-content;height:auto;clip-path:none;padding:4px 7px;border-radius:4px;background:#141812;color:#fae3b6}
 .lobby-audio svg{display:block;margin:auto;width:20px;height:20px}
 .lobby-audio svg path{transition:opacity .2s ease}
 .lobby-audio [data-silenced=true] .speaker-waves,.lobby-audio [data-silenced=false] .speaker-slash{opacity:0}
@@ -986,7 +987,7 @@ class BGMManager{
  persist(){try{localStorage.setItem('whitechapel-bgm-settings-v1',JSON.stringify({volume:this.volume,muted:this.muted}))}catch(e){}}
  setVolume(v){this.volume=Math.max(0,Math.min(1,Number(v)||0));this.persist();this.apply();this.ui()}
  setMuted(v){this.muted=!!v;if(this.muted){for(let d of [...this.decks.values()])if(d.pending)this.remove(d)}this.persist();this.apply();this.ui();if(!this.muted)this.gesture()}
- ui(){for(let el of document.querySelectorAll('[data-bgm-toggle]')){const silent=this.muted||this.volume===0;if(el.hasAttribute('data-bgm-compact'))el.setAttribute('data-silenced',String(silent));else el.textContent=silent?'🔇 音樂':'🔊 音樂';el.setAttribute('aria-pressed',String(!this.muted));el.title=this.muted?'解除背景音樂靜音':'關閉背景音樂'}for(let el of document.querySelectorAll('[data-bgm-volume]')){el.value=Math.round(this.volume*100);el.setAttribute('aria-valuetext',Math.round(this.volume*100)+'%')}for(let el of document.querySelectorAll('[data-bgm-value]'))el.textContent=Math.round(this.volume*100)+'%';for(let el of document.querySelectorAll('[data-bgm-status]')){el.textContent=this.muted?'已靜音':this.status;el.title=(this.state?this.tracks[this.state]?.title+' · ':'')+this.status}}
+ ui(){const silent=this.muted||this.volume===0, waiting=!silent&&this.status==='等待互動';for(let el of document.querySelectorAll('[data-bgm-toggle]')){if(el.hasAttribute('data-bgm-compact'))el.setAttribute('data-silenced',String(silent));else el.textContent=silent?'🔇 音樂':'🔊 音樂';el.setAttribute('aria-pressed',String(!this.muted));el.title=waiting?'播放背景音樂':(this.muted?'解除背景音樂靜音':'關閉背景音樂')}for(let el of document.querySelectorAll('[data-bgm-volume]')){el.value=Math.round(this.volume*100);el.setAttribute('aria-valuetext',Math.round(this.volume*100)+'%')}for(let el of document.querySelectorAll('[data-bgm-value]'))el.textContent=Math.round(this.volume*100)+'%';for(let el of document.querySelectorAll('[data-bgm-status]')){el.textContent=this.muted?'已靜音':waiting?'點一下播放音樂':this.status;el.toggleAttribute('data-visible',waiting);el.title=(this.state?this.tracks[this.state]?.title+' · ':'')+this.status}}
  setStatus(s){this.status=s;this.ui()}
  // Use Web Audio gain on served same-origin pages (including iOS). Local file
  // URLs use native media volume to avoid file-origin MediaElementSource silence.
@@ -1071,7 +1072,13 @@ function installLobbyBGM(){
 $('music').outerHTML=bgmControlHTML();installLobbyBGM();
 const bgmListeners=new AbortController(),bgmSignal=bgmListeners.signal;
 // Delegation survives the lobby's innerHTML replacement; nothing restarts on render.
-document.addEventListener('click',e=>{if(e.target.closest('[data-bgm-toggle]'))bgmManager.setMuted(!bgmManager.muted);else if(e.target.closest('[data-bgm-credits]'))$('bgmCredits').showModal();else if(e.target.closest('#bgmCreditsClose'))$('bgmCredits').close();},{signal:bgmSignal});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-bgm-toggle]')){
+  if(bgmManager.status==='等待互動'&&!bgmManager.muted&&bgmManager.volume>0)bgmManager.gesture();
+  else bgmManager.setMuted(!bgmManager.muted);
+ }else if(e.target.closest('[data-bgm-credits]'))$('bgmCredits').showModal();
+ else if(e.target.closest('#bgmCreditsClose'))$('bgmCredits').close();
+},{signal:bgmSignal});
 document.addEventListener('input',e=>{if(e.target.matches('[data-bgm-volume]'))bgmManager.setVolume(Number(e.target.value)/100)},{signal:bgmSignal});
 for(let name of ['pointerup','keydown','touchend','click'])document.addEventListener(name,e=>{if(e.isTrusted&&!e.target.closest?.('[data-bgm-toggle]'))bgmManager.gesture()},{capture:true,signal:bgmSignal});
 window.addEventListener('pagehide',()=>{bgmManager.dispose()},{signal:bgmSignal});window.addEventListener('pageshow',e=>{if(e.persisted){bgmManager=makeBGM();syncBGM();bgmManager.ensure()}},{signal:bgmSignal});
