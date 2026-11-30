@@ -1,6 +1,6 @@
 # Music Credits
 
-遊戲使用下列四首背景音樂。GitHub Pages 使用由本機核對過的同曲版本轉出的網頁播放檔，MP3 為 192 kbps，Seamless Loop 曲目另備 Vorbis。原始素材及素材 ZIP 留作本機使用。
+遊戲使用下列四首背景音樂。GitHub Pages 使用由本機核對過的同曲版本轉出的網頁播放檔，MP3 為 192 kbps，Seamless Loop 曲目另備 Vorbis，調查曲另備快速載入的 AAC。原始素材及素材 ZIP 留作本機使用。
 
 ## Foggy London Clocktower — Free BGM Library
 https://bgm.kurashi-dougu-memo.com/en/tracks/kiri-no-london-no-tokeidai

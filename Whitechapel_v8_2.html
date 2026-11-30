@@ -971,7 +971,7 @@ const streamBGM=location.protocol==='https:';
 const BGM_TRACKS=Object.freeze({
  LOBBY:{title:'Foggy London Clocktower',files:['lobby.mp3']},
  NIGHT:{title:'Manor at Night',files:streamBGM?['night.mp3','night.ogg']:['night.ogg','night.mp3']},
- INVESTIGATION:{title:'Intervention (No Piano Melody)',files:['investigation.mp3']},
+ INVESTIGATION:{title:'Intervention (No Piano Melody)',files:streamBGM?['investigation.m4a','investigation.mp3']:['investigation.mp3']},
  PURSUIT:{title:'The Ticking Mystery',files:streamBGM?['pursuit.mp3','pursuit.ogg']:['pursuit.ogg','pursuit.mp3']}
 });
 function bgmPublicState(lobby,phase,publicStep){

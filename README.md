@@ -17,7 +17,7 @@
 | `investigation.mp3` | [Intervention](https://www.scottbuckley.com.au/library/intervention/) · [No Piano Melody MP3](https://www.scottbuckley.com.au/library/wp-content/uploads/2019/01/sb_intervention_nomelody.mp3) |
 | `pursuit.ogg` | 同一 AssetSmithy 素材包中的 The Ticking Mystery 的 Seamless Loop OGG |
 
-本機優先使用 OGG，瀏覽器需要相容格式時會改播 `night.mp3`、`pursuit.mp3`。GitHub Pages 優先使用載入較快的 MP3。兩種格式都使用同一曲段，素材 ZIP 和受限制的原音檔留在本機。
+本機優先使用 OGG，瀏覽器需要相容格式時會改播 `night.mp3`、`pursuit.mp3`。GitHub Pages 的夜晚與追捕優先使用 MP3，調查曲優先使用較小的 AAC 版本。各格式都使用同一曲段，素材 ZIP 和受限制的原音檔留在本機。
 
 ## GitHub Pages 發佈
 
